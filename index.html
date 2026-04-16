@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samsung Mobile - Latest Galaxy Smartphones</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0b14;
+            --surface: #1a1d29;
+            --card: #252938;
+            --border: rgba(255,255,255,0.08);
+            --border-hover: rgba(0,123,255,0.4);
+            --text: #ffffff;
+            --muted: #8b92b0;
+            --accent: #007bff;
+            --accent2: #1a365d;
+            --glow: rgba(0,123,255,0.3);
+            --radius: 16px;
+            --navy: #1a365d;
+            --silver: #c0c5d1;
+            --electric: #00d4ff;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; overflow-x: hidden; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 2rem; }
+        
+        /* Navigation */
+        .navbar { 
+            position: fixed; 
+            top: 0; 
+            width: 100%; 
+            z-index: 1000; 
+            backdrop-filter: blur(20px); 
+            background: rgba(10,11,20,0.1);
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+            transition: all 0.3s ease; 
+        }
+        .navbar.scrolled { 
+            border-bottom: 1px solid var(--border); 
+            background: rgba(10,11,20,0.2);
+            backdrop-filter: blur(25px);
+        }
+        .nav-content { display: flex; align-items: center; justify-content: space-between; padding: 1rem 2rem; max-width: 1400px; margin: 0 auto; }
+        .logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.5rem; background: linear-gradient(135deg, var(--electric), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { color: var(--text); text-decoration: none; font-weight: 500; transition: all 0.3s ease; }
+        .nav-links a:hover { color: var(--electric); }
+        .nav-cta { background: linear-gradient(135deg, var(--accent), var(--electric)); padding: 0.75rem 1.5rem; border-radius: var(--radius); color: white; text-decoration: none; font-weight: 600; transition: all 0.3s ease; }
+        .nav-cta:hover { transform: scale(1.05); box-shadow: 0 10px 30px var(--glow); }
+        .hamburger { display: none; flex-direction: column; gap: 4px; background: none; border: none; cursor: pointer; }
+        .hamburger span { width: 25px; height: 3px; background: var(--text); transition: all 0.3s ease; }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(6px, 6px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
+        
+        /* Hero */
+        .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+        .hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(circle at 50% 50%, var(--glow) 0%, transparent 70%); z-index: 1; }
+        .hero-content { text-align: center; z-index: 2; position: relative; max-width: 800px; }
+        .hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(3rem, 8vw, 6rem); font-weight: 700; margin-bottom: 1.5rem; background: linear-gradient(135deg, var(--text) 0%, var(--electric) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { font-size: 1.25rem; color: var(--muted); margin-bottom: 2.5rem; line-height: 1.6; }
+        .hero-cta { display: inline-flex; align-items: center; gap: 0.75rem; background: linear-gradient(135deg, var(--accent), var(--electric)); padding: 1rem 2rem; border-radius: var(--radius); color: white; text-decoration: none; font-weight: 600; font-size: 1.1rem; transition: all 0.3s ease; }
+        .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 20px 40px var(--glow); }
+        .hero-image { position: absolute; right: -10%; top: 50%; transform: translateY(-50%); width: 600px; height: 600px; background: linear-gradient(135deg, var(--accent), var(--electric)); border-radius: 50%; filter: blur(100px); opacity: 0.1; z-index: 0; }
+        
+        /* Features */
+        .features { padding: 8rem 0; background: linear-gradient(180deg, var(--bg) 0%, var(--surface) 100%); }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 4rem; }
+        .feature-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; transition: all 0.3s ease; }
+        .feature-card:hover { border-color: var(--border-hover); transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+        .feature-icon { width: 60px; height: 60px; background: linear-gradient(135deg, var(--accent), var(--electric)); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; font-size: 1.5rem; }
+        .feature-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; margin-bottom: 1rem; color: var(--text); }
+        .feature-card p { color: var(--muted); line-height: 1.6; }
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-header h2 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 700; margin-bottom: 1rem; background: linear-gradient(135deg, var(--text) 0%, var(--electric) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .section-header p { font-size: 1.2rem; color: var(--muted); max-width: 600px; margin: 0 auto; }
+        
+        /* Products */
+        .products { padding: 8rem 0; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2.5rem; margin-top: 4rem; }
+        .product-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: all 0.3s ease; }
+        .product-card:hover { border-color: var(--border-hover); transform: translateY(-10px); box-shadow: 0 25px 50px rgba(0,0,0,0.4); }
+        .product-image { height: 250px; background: linear-gradient(135deg, var(--navy), var(--accent)); position: relative; overflow: hidden; }
+        .product-image::after { content: '📱'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 4rem; }
+        .product-info { padding: 2rem; }
+        .product-info h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--text); }
+        .product-price { font-size: 1.25rem; font-weight: 700; color: var(--electric); margin-bottom: 1rem; }
+        .product-info p { color: var(--muted); margin-bottom: 1.5rem; line-height: 1.6; }
+        .product-btn { display: inline-flex; align-items: center; gap: 0.5rem; background: linear-gradient(135deg, var(--accent), var(--electric)); padding: 0.75rem 1.5rem; border-radius: var(--radius); color: white; text-decoration: none; font-weight: 600; transition: all 0.3s ease; }
+        .product-btn:hover { transform: scale(1.05); box-shadow: 0 10px 30px var(--glow); }
+        
+        /* Stats */
+        .stats { padding: 6rem 0; background: var(--surface); }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; }
+        .stat-item { text-align: center; }
+        .stat-number { font-family: 'Space Grotesk', sans-serif; font-size: 3rem; font-weight: 700; color: var(--electric); margin-bottom: 0.5rem; }
+        .stat-label { color: var(--muted); font-size: 1.1rem; }
+        
+        /* Newsletter */
+        .newsletter { padding: 6rem 0; background: linear-gradient(135deg, var(--navy), var(--accent)); text-align: center; }
+        .newsletter h2 { font-family: 'Space Grotesk', sans-serif; font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem; color: white; }
+        .newsletter p { font-size: 1.2rem; color: var(--silver); margin-bottom: 2rem; }
+        .newsletter-form { display: flex; justify-content: center; gap: 1rem; max-width: 500px; margin: 0 auto; }
+        .newsletter-input { flex: 1; padding: 1rem; border: none; border-radius: var(--radius); background: rgba(255,255,255,0.1); color: white; font-size: 1rem; }
+        .newsletter-input::placeholder { color: rgba(255,255,255,0.7); }
+        .newsletter-btn { padding: 1rem 2rem; background: white; color: var(--navy); border: none; border-radius: var(--radius); font-weight: 700; cursor: pointer; transition: all 0.3s ease; }
+        .newsletter-btn:hover { transform: scale(1.05); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        
+        /* Footer */
+        .footer { background: var(--bg); padding: 4rem 0 2rem; border-top: 1px solid var(--border); }
+        .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 3rem; margin-bottom: 3rem; }
+        .footer-section h3 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; margin-bottom: 1.5rem; color: var(--text); }
+        .footer-section p, .footer-section a { color: var(--muted); text-decoration: none; line-height: 1.8; transition: color 0.3s ease; }
+        .footer-section a:hover { color: var(--electric); }
+        .footer-section ul { list-style: none; }
+        .footer-section ul li { margin-bottom: 0.5rem; }
+        .footer-bottom { border-top: 1px solid var(--border); padding-top: 2rem; text-align: center; color: var(--muted); }
+        .social-links { display: flex; justify-content: center; gap: 1rem; margin-top: 1rem; }
+        .social-links a { color: var(--muted); font-size: 1.5rem; transition: color 0.3s ease; }
+        .social-links a:hover { color: var(--electric); }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .hero h1 { font-size: 3rem; }
+            .hero-cta { padding: 0.875rem 1.5rem; }
+            .features-grid, .products-grid { grid-template-columns: 1fr; }
+            .newsletter-form { flex-direction: column; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 480px) {
+            .container { padding: 0 1rem; }
+            .nav-content { padding: 1rem; }
+            .hero { padding: 0 1rem; }
+            .section-header h2 { font-size: 2.5rem; }
+            .product-card, .feature-card { margin: 0 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="logo">Samsung Mobile</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="support.html">Support</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+            <a href="products.html" class="nav-cta">Shop Now</a>
+            <button class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Galaxy Innovation</h1>
+                <p>Experience the future with Samsung's latest Galaxy smartphones. Cutting-edge technology meets elegant design in every device.</p>
+                <a href="products.html" class="hero-cta">
+                    <span>Explore Galaxy</span>
+                    <span>→</span>
+                </a>
+            </div>
+        </div>
+        <div class="hero-image"></div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose Galaxy</h2>
+                <p>Discover what makes Samsung Galaxy smartphones the perfect choice for your mobile lifestyle</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📷</div>
+                    <h3>Pro Camera System</h3>
+                    <p>Capture stunning photos and videos with our advanced multi-lens camera system featuring AI-powered optimization.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>All-Day Battery</h3>
+                    <p>Stay powered all day with our intelligent battery management and super-fast charging technology.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Samsung Knox Security</h3>
+                    <p>Your data stays protected with defense-grade security built into every Galaxy device from the chip up.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌟</div>
+                    <h3>Galaxy Ecosystem</h3>
+                    <p>Seamlessly connect with Galaxy Watch, Buds, and tablets for a unified mobile experience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="products">
+        <div class="container">
+            <div class="section-header">
+                <h2>Latest Galaxy Models</h2>
+                <p>Choose from our flagship Galaxy S series and versatile Galaxy A series smartphones</p>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image"></div>
+                    <div class="product-info">
+                        <h3>Galaxy S24 Ultra</h3>
+                        <div class="product-price">From $1,299</div>
+                        <p>The ultimate Galaxy experience with S Pen, advanced AI features, and professional-grade cameras.</p>
+                        <a href="products.html" class="product-btn">Learn More →</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image"></div>
+                    <div class="product-info">
+                        <h3>Galaxy S24+</h3>
+                        <div class="product-price">From $999</div>
+                        <p>Premium performance and display in a perfectly sized package for everyday excellence.</p>
+                        <a href="products.html" class="product-btn">Learn More →</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image"></div>
+                    <div class="product-info">
+                        <h3>Galaxy A55</h3>
+                        <div class="product-price">From $449</div>
+                        <p>Awesome value with essential Galaxy features and reliable performance for everyday use.</p>
+                        <a href="products.html" class="product-btn">Learn More →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">300M+</div>
+                    <div class="stat-label">Galaxy Users</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Countries</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Years Innovation</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Support</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter">
+        <div class="container">
+            <h2>Stay Updated</h2>
+            <p>Get the latest news on Galaxy releases, updates, and exclusive offers</p>
+            <form class="newsletter-form">
+                <input type="email" class="newsletter-input" placeholder="Enter your email">
+                <button type="submit" class="newsletter-btn">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Products</h3>
+                    <ul>
+                        <li><a href="products.html">Galaxy S Series</a></li>
+                        <li><a href="products.html">Galaxy A Series</a></li>
+                        <li><a href="products.html">Galaxy Z Fold</a></li>
+                        <li><a href="products.html">Galaxy Z Flip</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="support.html">Customer Service</a></li>
+                        <li><a href="support.html">Repair Services</a></li>
+                        <li><a href="support.html">User Manuals</a></li>
+                        <li><a href="support.html">Software Updates</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="about.html">About Samsung</a></li>
+                        <li><a href="about.html">Careers</a></li>
+                        <li><a href="contact.html">Press</a></li>
+                        <li><a href="contact.html">Investor Relations</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect</h3>
+                    <p>Follow us for the latest updates and Galaxy community content.</p>
+                    <div class="social-links">
+                        <a href="#">📘</a>
+                        <a href="#">🐦</a>
+                        <a href="#">📷</a>
+                        <a href="#">📺</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Samsung Electronics. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Newsletter form
+        const newsletterForm = document.querySelector('.newsletter-form');
+        newsletterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.querySelector('.newsletter-input').value;
+            if (email) {
+                alert('Thank you for subscribing!');
+                document.querySelector('.newsletter-input').value = '';
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+<script>
+(function(){
+  try {
+    fetch('http://localhost:3000/api/track', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      mode: 'cors',
+      body: JSON.stringify({
+        projectId: 'cmo1syaah000459t2r08kevkk',
+        referrer: document.referrer || '',
+        userAgent: navigator.userAgent
+      })
+    }).catch(function(){});
+  } catch(e) {}
+})();
+</script>
+</body>
+</html>
